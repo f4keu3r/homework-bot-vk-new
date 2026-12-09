@@ -179,8 +179,10 @@ def parse_status(homework):
             обязательные ключи или статус не описан в HOMEWORK_VERDICTS.
     """
     if not isinstance(homework, dict):
+        homework_type = type(homework)
         raise HomeworkStatusError(
-            'Элемент списка homeworks должен быть словарём.'
+            f'Элемент списка homeworks должен быть словарём: '
+            f'получен {homework_type}.'
         )
 
     for key in ('homework_name', 'status'):
